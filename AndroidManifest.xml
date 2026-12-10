@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="local.quicksharekeeper"
+    android:versionCode="3"
+    android:versionName="1.1">
+
+    <!-- Granted from adb with `pm grant`; this is what allows writing Settings.Secure. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"/>
+    <!-- Needed so the periodic job can be persisted across reboots. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="30"/>
+
+    <!-- No activity, no icon, no network permission: the app only shows up in Settings > Apps. -->
+    <application android:label="Quick Share card fix" android:allowBackup="false">
+        <receiver android:name=".Events" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.PACKAGE_ADDED"/>
+                <data android:scheme="package"/>
+            </intent-filter>
+        </receiver>
+        <service android:name=".FixJob"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="true"/>
+        <service android:name=".WatchService" android:exported="false"/>
+    </application>
+</manifest>

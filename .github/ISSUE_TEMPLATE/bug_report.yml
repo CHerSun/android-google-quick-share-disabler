@@ -1,0 +1,26 @@
+name: Bug report
+description: The Quick Share card is still in the share sheet, or the README's steps did not work
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The output of the commands, copied as text. Please leave out serial numbers.
+  - type: input
+    id: setup
+    attributes:
+      label: Phone and Android version
+      description: Only if the problem is about the phone, for example "Pixel 9, Android 17". Leave it empty if you would rather not say.
+  - type: input
+    id: version
+    attributes:
+      label: Version of the app
+      description: The release you used, for example v1.1. "Latest" is fine too.

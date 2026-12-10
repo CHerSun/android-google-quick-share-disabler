@@ -1,0 +1,5 @@
+# The APK is built on Windows and Linux. Keep text files LF everywhere: a bash script with CRLF line
+# endings does not run, and a checkout must not change what is built.
+* text=auto eol=lf
+
+*.apk binary
